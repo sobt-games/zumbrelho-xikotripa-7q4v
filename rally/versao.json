@@ -1,7 +1,7 @@
 {
-  "versao": "1.4.3",
-  "arquivo": "rally-1.4.3.pck",
-  "sha256": "223816290d716d4d9b137453af24c850149a0c99d49eab1df87506cea92acb6d",
+  "versao": "1.4.4",
+  "arquivo": "rally-1.4.4.pck",
+  "sha256": "ab32ffcdd40bc9816cd51b84237818c50f9c69ec7d4198b7d4b5450cd7067e28",
   "exe_minimo": "1.2",
-  "notas": "Modo Super mais leve; DirectX 12 e FSR 3 no .exe novo"
+  "notas": "Placa mais leve, sem gotas na lente e dica do freio de mão"
 }
