@@ -423,7 +423,9 @@ window.ctrlApk=(id,x,y,m)=>{const b=i=>!!(m>>i&1);Ctl.apk=id===null?null:{id,x,y
 let trava=null;async function acesa(l){try{if(l&&!trava&&navigator.wakeLock){trava=await navigator.wakeLock.request('screen');trava.addEventListener('release',()=>trava=null)}else if(!l&&trava){trava.release();trava=null}}catch(e){trava=null}}
 
 // ---------- progresso salvo ----------
-const CH='pipa-livre-1';
+const CH='pipa-livre-1',VER='8c5db07ca4';
+// APK até a 1.2 guardava tudo em outro endereço; na primeira abertura da versão nova o app entrega o save e a conta de lá
+try{if(window.Casca&&Casca.saveAntigo){const a=Casca.saveAntigo();if(a){const o=JSON.parse(a);for(const k in o)if(/^(pipa-livre-1|firebase:authUser:)/.test(k)&&localStorage.getItem(k)===null)localStorage.setItem(k,o[k]);if(!o[CH]||localStorage.getItem(CH))Casca.saveOk()}}}catch(e){console.warn(e)}
 const S=Object.assign({fl:0,best:0,pipa:0,tem:[0],mis:{},feitas:[],som:1,mus:1,max:null,tut:0,voos:0},(()=>{try{return JSON.parse(localStorage.getItem(CH))||{}}catch(e){return{}}})());
 const salva=()=>{try{localStorage.setItem(CH,JSON.stringify(S))}catch(e){}};
 const ehIphone=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
@@ -705,7 +707,10 @@ function fim(){if(G.est=='fim')return;acesa(0);G.est='fim';cv.style.cursor='';S.
   $('hud').hidden=true;$('fim').hidden=false;$('dica').classList.remove('on');$('zona').classList.remove('go');$('fimAlt').innerHTML=fmt(G.alt)+'<small> m</small>';$('fimRec').textContent=rec?'Novo recorde!':`Recorde: ${fmt(S.best)} m`;$('fFl').textContent='+'+fmt(G.v.flags);$('fCo').textContent=G.v.cortes;$('fCb').textContent=G.v.combo;
   $('fMis').innerHTML=nv.map(m=>misHtml(m,1)).join('')+ativas().slice(0,Math.max(1,3-nv.length)).map(m=>misHtml(m)).join('')}
 function chao(){const a=document.querySelector('.acoes').getBoundingClientRect(),b=$('stage').getBoundingClientRect();if(a.height)G.chao=clamp(H-((a.top-b.top)*W/b.width+144),40,150)}
-function menu(){G.est='menu';txt=[];par=[];cv.style.cursor='';G.pausa=0;G.sobe=0;G.alt=0;G.zona=0;G.vel=0;G.boss=null;G.raj=G.ima=G.inv=0;ent=[];nuvs=[];for(let i=0;i<4;i++)poeNuvem(0,rnd(H*.06,H*.42));P.x=236;P.y=H*.43;P.cauda.forEach((n,i)=>{n.x=P.x;n.y=P.y+31+i*7.6});P.ang=0;for(const i of['hud','fim','pause','loja','miss','conta'])$(i).hidden=true;$('menu').hidden=false;chao();$('mRec').textContent=S.best?`Recorde: ${fmt(S.best)} m`:'';$('mFl').textContent=fmt(S.fl);$('zona').classList.remove('go');$('dica').classList.remove('on')}
+function menu(){G.est='menu';txt=[];par=[];cv.style.cursor='';G.pausa=0;G.sobe=0;G.alt=0;G.zona=0;G.vel=0;G.boss=null;G.raj=G.ima=G.inv=0;ent=[];nuvs=[];for(let i=0;i<4;i++)poeNuvem(0,rnd(H*.06,H*.42));P.x=236;P.y=H*.43;P.cauda.forEach((n,i)=>{n.x=P.x;n.y=P.y+31+i*7.6});P.ang=0;for(const i of['hud','fim','pause','loja','miss','conta'])$(i).hidden=true;$('menu').hidden=false;chao();$('mRec').textContent=S.best?`Recorde: ${fmt(S.best)} m`:'';$('mFl').textContent=fmt(S.fl);$('zona').classList.remove('go');$('dica').classList.remove('on');novidade()}
+// Atualização: no menu, vê se o site já tem versão nova e troca sozinho. Nunca no meio de um voo; o save fica no aparelho.
+let olhou=-1e9;async function novidade(){if(VER.length!=10||performance.now()-olhou<60e3)return;olhou=performance.now();
+  try{const v=(await(await fetch('versao.txt',{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v==VER||sessionStorage.getItem('pipa-v')==v||G.est!='menu'||$('menu').hidden)return;sessionStorage.setItem('pipa-v',v);salva();location.replace('./?v='+v)}catch(e){}}
 function pausar(){if(G.est!='voo'||G.pausa)return;G.pausa=1;$('pause').hidden=false;Som.vento(0)}
 let voltaP='menu';
 function loja(){voltaP=$('fim').hidden?'menu':'fim';$(voltaP).hidden=true;$('loja').hidden=false;listaLoja()}
@@ -721,7 +726,7 @@ for(const [i,k] of[['bMus','mus'],['bMus2','mus'],['bSom','som'],['bSom2','som']
 for(const i of['bGfx','bGfx2'])clica(i,()=>{S.max=S.max?0:1;aplicaGfx();salva();desenha(0)});
 clica('pausa',pausar);clica('bCont',()=>{$('pause').hidden=true;G.pausa=0;if(ptr)ptr=null});clica('bSair',()=>{$('pause').hidden=true;G.pausa=0;fim()});
 $('raj').addEventListener('pointerdown',e=>{e.stopPropagation();rajada()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){pausar();salva();Som.ctx&&Som.ctx.suspend()}else{if(G.est=='voo')acesa(1);if(Som.ctx)Som.ctx.resume().catch(()=>{})}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pausar();salva();Som.ctx&&Som.ctx.suspend()}else{if(G.est=='voo')acesa(1);if(G.est=='menu')novidade();if(Som.ctx)Som.ctx.resume().catch(()=>{})}});
 // botão voltar do Android: devolve false quando pode fechar
 window.voltar=()=>{if(performance.now()-escT<250&&escT)return escT=0,true;return volta()};
 function volta(){if(G.est=='voo'){if(G.pausa)$('bCont').click();else pausar();return true}if(!$('loja').hidden||!$('miss').hidden||!$('conta').hidden){document.querySelector('.tela:not([hidden]) [data-volta]').click();return true}if(G.est=='fim'){menu();return true}return false}
