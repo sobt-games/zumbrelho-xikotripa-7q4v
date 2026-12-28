@@ -1,7 +1,7 @@
 {
-  "versao": "1.4.1",
-  "arquivo": "rally-1.4.1.pck",
-  "sha256": "011148b80bd84bbe52443234d4b851c5c8145f9d33cda091c5bfccb317cf0fef",
+  "versao": "1.4.2",
+  "arquivo": "rally-1.4.2.pck",
+  "sha256": "c9341c1768d6cfd8d2380685d0015bc0b8e9abda3459b32cac619b5a8c21b7b5",
   "exe_minimo": "1.2",
-  "notas": "Menu e pausa leves, limite de FPS, R recomeça, teste com CPU e placa"
+  "notas": "Tela Direção: volante, buzina, dificuldade e sensibilidade"
 }
