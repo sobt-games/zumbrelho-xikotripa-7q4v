@@ -1,7 +1,7 @@
 {
-  "versao": "1.2",
-  "arquivo": "",
-  "sha256": "",
+  "versao": "1.3",
+  "arquivo": "rally-1.3.pck",
+  "sha256": "0de1d5a3ae6c865452b0942704ae1fc0104310cb9b66ced9404aba52a2211b34",
   "exe_minimo": "1.2",
-  "notas": ""
+  "notas": "FSR 2 com modos de qualidade e confirmação nas mudanças gráficas"
 }
