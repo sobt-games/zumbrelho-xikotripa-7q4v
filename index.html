@@ -25,6 +25,7 @@ canvas#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-ac
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 [hidden]{display:none!important}
+.foco{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px var(--ink),0 0 0 11px var(--ink)!important}.papel .foco{outline-color:var(--red);outline-offset:-2px;box-shadow:none!important}
 .big{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.05}
 
 /* placar */
@@ -52,7 +53,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 #zona.go{animation:zn 2.8s both}
 @keyframes zn{0%{opacity:0;transform:translateY(-30px) rotate(-3deg)}14%,75%{opacity:1;transform:rotate(-3deg)}100%{opacity:0;transform:translateY(30px) rotate(-3deg)}}
 #dica{bottom:calc(var(--b) + 116px);opacity:0;transition:opacity .25s}
-#dica.on{opacity:1}
+#dica.on{opacity:1}#dica.alto{bottom:auto;top:31%;z-index:5}
 #dica span{display:inline-block;background:var(--paper);color:var(--ink);padding:9px 18px;border-radius:12px;font-weight:800;font-size:18px;transform:rotate(-1deg);box-shadow:0 4px 0 #12305a55}
 
 /* telas */
@@ -373,12 +374,59 @@ void main(){vec2 q=v;
     this.passa('final',null,[this.src,A0.t,B.t],(u,g)=>{g.uniform1f(u.t,o.t%100);g.uniform1f(u.raj,o.raj);g.uniform1f(u.chuva,o.chuva);g.uniform1f(u.asp,asp);g.uniform1f(u.sol,o.sol);g.uniform1f(u.noite,o.noite);g.uniform4fv(u.w,W4);g.uniform3f(u.tom,...o.tom)})}
 };
 
+// ---------- controle: DualSense, Xbox e parecidos ----------
+// No navegador lê a Gamepad API; no APK, a casca Android manda o estado por ctrlApk().
+const Ctl={x:0,y:0,uso:0,ps:0,ant:{},nav:0,apk:null,lig:0,
+  le(){
+    if(this.apk)return this.apk;
+    let l=[];try{l=navigator.getGamepads?[...navigator.getGamepads()].filter(p=>p&&p.connected):[]}catch(e){return null}
+    if(!l.length)return null;
+    const ativo=p=>p.buttons.some(b=>b.pressed)||p.axes.slice(0,4).some(a=>Math.abs(a)>.4),p=l.find(ativo)||l.find(q=>q.index==this.idx)||l[0];this.idx=p.index;this.pad=p;
+    const b=i=>!!(p.buttons[i]&&(p.buttons[i].pressed||p.buttons[i].value>.5)),std=p.mapping=='standard';
+    let x=p.axes[0]||0,y=p.axes[1]||0;if(std&&Math.hypot(x,y)<.18){x=p.axes[2]||0;y=p.axes[3]||0}
+    const r={id:p.id,x,y,ok:b(0),volta:b(1),pausa:b(9),raj:b(0)||b(2)||b(5)||b(7),c:b(12),d:b(13),e:b(14),f:b(15)};
+    if(!std){r.c=r.d=r.e=r.f=false;const h=p.axes[9];if(h!==undefined&&h>=-1.01&&h<=1.01){const a=Math.round((h+1)*3.5);r.c=a==7||a<=1;r.f=a>=1&&a<=3;r.d=a>=3&&a<=5;r.e=a>=5&&a<=7}}
+    return r},
+  passo(dt){
+    const s=this.le();
+    if(!s){if(this.lig){this.lig=0;this.x=this.y=0;this.ant={};this.foca(null);if(this.uso){this.uso=0;pausar();dica('Controle desconectado',2500)}}return}
+    if(!this.lig){this.lig=1;this.ps=/dualsense|dualshock|playstation|054c|wireless controller/i.test(s.id)&&!/xbox/i.test(s.id);dica((/dualsense|0ce6|0df2/i.test(s.id)?'DualSense':'Controle')+' conectado',2200)}
+    let x=s.x,y=s.y,m=Math.hypot(x,y);if(m<.18)x=y=0;else{const k=Math.pow(Math.min(1,(m-.18)/.78),1.4)/m;x*=k;y*=k}
+    if(s.e)x=-1;if(s.f)x=1;if(s.c)y=-1;if(s.d)y=1;if((s.e||s.f)&&(s.c||s.d)){x*=.72;y*=.72}
+    const a=this.ant,nov=k=>s[k]&&!a[k],algo=x||y||s.ok||s.volta||s.pausa||s.raj;
+    if(algo){this.uso=1;modo='ctl'}
+    if(nov('ok')||nov('raj')||nov('pausa')||nov('volta'))Som.liga();
+    if(G.est=='voo'&&!G.pausa){this.x=x;this.y=y;this.foca(null);this.seg=0;if(nov('raj'))rajada();if(nov('pausa'))pausar();if(x||y)S.tut=Math.max(S.tut,1)}
+    else{this.x=this.y=0;
+      if(nov('pausa')&&G.pausa)$('bCont').click();
+      else if(nov('volta'))volta();
+      else if(this.uso){
+        const bs=this.botoes();if(!bs.includes(this.f))this.foca(bs.find(b=>b.matches('.sel'))||bs.find(b=>b.matches('.pri'))||bs[0]);
+        const dx=Math.abs(x)>.5?Math.sign(x):0,dy=!dx&&Math.abs(y)>.5?Math.sign(y):0;this.nav-=dt;
+        if(!dx&&!dy)this.nav=0,this.seg=0;else if(this.nav<=0){this.nav=this.seg?.14:.36;this.seg=1;this.anda(bs,dx,dy)}
+        if(nov('ok'))this.aperta();
+      }}
+    this.ant=s},
+  aperta(){if(!this.f||G.est=='cai')return;const i=this.f.dataset.i;this.f.click();this.foca(i!==undefined?document.querySelector(`.kit[data-i="${i}"]`):this.botoes().includes(this.f)?this.f:null)},
+  botoes(){const t=[...document.querySelectorAll('.tela')].filter(e=>!e.hidden).pop();return t&&G.est!='cai'?[...t.querySelectorAll('button')].filter(b=>b.offsetParent):[]},
+  foca(b){if(this.f==b)return;if(this.f)this.f.classList.remove('foco');this.f=b||null;if(b){b.classList.add('foco');b.scrollIntoView({block:'nearest'})}},
+  anda(bs,dx,dy){if(!this.f)return;const o=this.f.getBoundingClientRect(),cx=o.left+o.width/2,cy=o.top+o.height/2;let m=1e9,q=null;
+    for(const b of bs){if(b==this.f)continue;const r=b.getBoundingClientRect(),ex=r.left+r.width/2-cx,ey=r.top+r.height/2-cy,p=dx?ex*dx:ey*dy,l=Math.abs(dx?ey:ex);if(p<6||(dx&&l>o.height*.8))continue;const c=p+l*(dy?.35:2);if(c<m){m=c;q=b}}
+    if(q){this.foca(q);Som.fx('btn')}},
+  treme(ms){if(!this.uso)return;try{if(window.Casca){Casca.treme(ms);return}const v=this.pad&&this.pad.vibrationActuator;v&&v.playEffect&&v.playEffect('dual-rumble',{duration:ms,strongMagnitude:.7,weakMagnitude:.5}).catch(()=>{})}catch(e){}},
+  botao(){return this.ps?'X':'A'}
+};
+window.ctrlApk=(id,x,y,m)=>{const b=i=>!!(m>>i&1);Ctl.apk=id===null?null:{id,x,y,ok:b(0),volta:b(1),raj:b(0)||b(2),pausa:b(3),c:b(4),d:b(5),e:b(6),f:b(7)}};
+// tela acesa enquanto voa, já que no controle ninguém toca nela
+let trava=null;async function acesa(l){try{if(l&&!trava&&navigator.wakeLock){trava=await navigator.wakeLock.request('screen');trava.addEventListener('release',()=>trava=null)}else if(!l&&trava){trava.release();trava=null}}catch(e){trava=null}}
+
 // ---------- progresso salvo ----------
 const CH='pipa-livre-1';
 const S=Object.assign({fl:0,best:0,pipa:0,tem:[0],mis:{},feitas:[],som:1,mus:1,max:null,tut:0,voos:0},(()=>{try{return JSON.parse(localStorage.getItem(CH))||{}}catch(e){return{}}})());
 const salva=()=>{try{localStorage.setItem(CH,JSON.stringify(S))}catch(e){}};
 const ehIphone=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
-if(S.max===null)S.max=ehIphone?1:0;
+// 1.1: o modo iPhone vem ligado em todo aparelho; quem não aguentar cai sozinho para o leve
+if(!S.g2){S.max=1;S.g2=1}
 
 const MISS=[
   {id:'c1',t:'Corte 5 linhas',k:'cortes',n:5,p:120},{id:'a1',t:'Chegue a 350 m num voo',k:'alt',n:350,p:160,v:1},{id:'f1',t:'Junte 400 bandeirinhas',k:'flags',n:400,p:200},
@@ -419,11 +467,12 @@ function novoVoo(){
   ent=[];txt=[];P.tx=P.x;P.ty=P.y;linhaSolta={t:0,x:P.x,y:P.y+30};
   $('menu').hidden=$('fim').hidden=true;$('hud').hidden=false;$('boss').hidden=true;
   $('vidas').innerHTML='<i class="on"></i>'.repeat(G.vmax);hud(1);Som.fx('linha');Gpu.onda(P.x/W,P.y/H,1);
-  zonaMostra(0);if(S.tut<1)setTimeout(()=>dica('Arraste o dedo para guiar',4200),900);
+  acesa(1);cv.style.cursor='none';zonaMostra(0);if(S.tut<1)setTimeout(()=>dica(fala({ctl:'Guie com o analógico',tec:'Guie com as setas ou WASD',mouse:'Mexa o mouse para guiar',toque:'Arraste o dedo para guiar'}),4200),900);
 }
 function zonaMostra(i,txtO){const e=$('zona');e.textContent=txtO||Z[i].n;e.classList.remove('go');void e.offsetWidth;e.classList.add('go')}
-let dicaT;function dica(t,ms=3200){const e=$('dica');e.firstElementChild.textContent=t;e.classList.add('on');clearTimeout(dicaT);dicaT=setTimeout(()=>e.classList.remove('on'),ms)}
-const vib=m=>{try{navigator.vibrate&&navigator.vibrate(m)}catch(e){}};
+const fala=o=>o[modo]||o.toque;
+let dicaT;function dica(t,ms=3200){const e=$('dica');e.classList.toggle('alto',G.est!='voo');e.firstElementChild.textContent=t;e.classList.add('on');clearTimeout(dicaT);dicaT=setTimeout(()=>e.classList.remove('on'),ms)}
+const vib=m=>{Ctl.treme(Array.isArray(m)?160:m*3);if(Ctl.uso)return;try{navigator.vibrate&&navigator.vibrate(m)}catch(e){}};
 const pop=(t,x,y,c='#fff',s=20)=>txt.push({t,x:clamp(x,70,W-70),y,c,s,v:0});
 function solta(n,x,y,f){const m=S.max?1.8:1;for(let i=0;i<n*m;i++)par.push(Object.assign({x,y,vx:rnd(-150,150),vy:rnd(-180,90),t:0,d:rnd(.5,1.1),r:rnd(TAU),w:rnd(-9,9),s:rnd(3,7),c:pick(CORES),k:0},f&&f(i)));if(par.length>260)par.splice(0,par.length-260)}
 
@@ -493,7 +542,7 @@ function passo(dt){
   G.t+=dt;const t=G.t;
   if(G.est=='menu'){P.x=236+Math.sin(t*.9)*26;P.y=H*.43+Math.sin(t*1.5)*12;P.rx=Math.cos(t*.9)*26}
   if(G.est=='voo'){
-    if(tec.x||tec.y){P.tx+=tec.x*430*dt;P.ty+=tec.y*430*dt}
+    const mx=clamp(tec.x+Ctl.x,-1,1),my=clamp(tec.y+Ctl.y,-1,1);if(mx||my){P.tx+=mx*470*dt;P.ty+=my*430*dt}
     P.tx=clamp(P.tx,20,W-20);P.ty=clamp(P.ty,segT+130,H-90);
     const ox=P.x,k=1-Math.exp(-dt*19);P.x+=(P.tx-P.x)*k;P.y+=(P.ty-P.y)*k;P.rx=lerp(P.rx,(P.x-ox)/dt,1-Math.exp(-dt*12));
     const cheio=G.en>=1;G.vento=0;
@@ -508,7 +557,7 @@ function passo(dt){
     if(G.boss)chefe(G.boss,dt);
     else{G.prox-=ds;if(G.prox<=0)proximo();}
     if((G.pwT-=dt)<=0){G.pwT=rnd(15,22);ent.push({t:'pw',k:G.vidas<G.vmax&&Math.random()<.6?'vida':pick(['ima','vento']),x:rnd(50,W-50),y:-40,r:22})}
-    if(!cheio&&G.en>=1){Som.fx('pw');if(S.tut<3)dica('Toque duas vezes: rajada!',4500)}
+    if(!cheio&&G.en>=1){Som.fx('pw');if(S.tut<3)dica(fala({ctl:`Aperte ${Ctl.botao()}: rajada!`,tec:'Aperte Espaço: rajada!',mouse:'Clique: rajada!',toque:'Toque duas vezes: rajada!'}),4500)}
   }
   if(G.est=='cai'){G.morreT+=dt;G.vel=lerp(G.vel,0,1-Math.exp(-dt*3));P.y+=dt*(G.morreT*520-150);P.x+=G.vx*dt;P.ang+=dt*7;G.sobe+=G.vel*dt;if(G.morreT>1.5)fim()}
   if(G.est=='menu'||G.est=='fim'){G.vel=lerp(G.vel||0,0,.05);if(G.est=='menu'&&G.sobe>0)G.sobe=0}
@@ -638,8 +687,8 @@ function jogador(){
 
 // ---------- laço ----------
 let ult=0,med=1/60,ruim=0;
-function quadro(a){requestAnimationFrame(quadro);const bruto=(a-ult)/1000;ult=a;if(document.hidden)return;Som.musica();if(G.pausa)return;
-  if(bruto<.25){med=lerp(med,bruto,.05);if(med>(S.max?1/26:1/44)){ruim+=bruto;if(ruim>1.6){ruim=0;med=1/60;if(qual>.6){qual*=.85;medida()}else if(S.max){S.max=0;aplicaGfx();salva();dica('Gráficos no modo leve',2500)}}}else ruim=0}
+function quadro(a){requestAnimationFrame(quadro);const bruto=(a-ult)/1000;ult=a;if(document.hidden)return;Ctl.passo(Math.min(.05,bruto));Som.musica();if(G.pausa)return;
+  if(bruto<.25){med=lerp(med,bruto,.05);if(med>(S.max&&ehIphone?1/26:1/44)){ruim+=bruto;if(ruim>1.6){ruim=0;med=1/60;if(qual>.6){qual*=.85;medida()}else if(S.max){S.max=0;aplicaGfx();salva();dica('Gráficos no modo leve',2500)}}}else ruim=0}
   let dt=Math.min(.04,bruto);if(G.lento>0){G.lento-=dt;dt*=.3}
   passo(dt);desenha(dt);if(G.est=='voo')hud()}
 function desenha(dt){pinta();if(S.max&&Gpu.ok){const l=G.luz,z=Z[zonaDe(G.alt||0)];Gpu.pinta(cv,{sx:l.sx,sy:l.sy,sol:l.sol,noite:l.noite,raj:calmo?0:clamp((G.raj||0)*2,0,1)*(G.est=='voo'?1:0),chuva:pres(3),t:G.t,tom:z.tom},dt)}}
@@ -650,11 +699,11 @@ function hud(f){const a=G.alt|0;if(f||a!=hA)$('alt').firstElementChild.textConte
 const fmt=n=>Math.floor(n).toLocaleString('pt-BR');
 function atualizaMis(){const novas=[];for(const m of ativas()){const v=G.v[m.k]||0;if(m.v)S.mis[m.id]=Math.max(S.mis[m.id]||0,Math.floor(v));else S.mis[m.id]=(S.mis[m.id]||0)+v;if(S.mis[m.id]>=m.n){S.feitas.push(m.id);S.fl+=m.p;novas.push(m)}}return novas}
 const misHtml=(m,ok)=>{const v=Math.min(m.n,S.mis[m.id]||0);return`<div class="mis${ok?' ok':''}"><p><span>${ok?'Feita: ':''}${m.t}</span><span><i class="fl"></i>${m.p}</span></p>${ok?'':`<div><i style="width:${v/m.n*100}%"></i></div>`}</div>`};
-function fim(){if(G.est=='fim')return;G.est='fim';S.voos++;const rec=G.alt>S.best&&G.alt>=1;if(rec)S.best=Math.floor(G.alt);S.fl+=G.v.flags;const nv=atualizaMis();salva();
+function fim(){if(G.est=='fim')return;acesa(0);G.est='fim';cv.style.cursor='';S.voos++;const rec=G.alt>S.best&&G.alt>=1;if(rec)S.best=Math.floor(G.alt);S.fl+=G.v.flags;const nv=atualizaMis();salva();
   $('hud').hidden=true;$('fim').hidden=false;$('dica').classList.remove('on');$('zona').classList.remove('go');$('fimAlt').innerHTML=fmt(G.alt)+'<small> m</small>';$('fimRec').textContent=rec?'Novo recorde!':`Recorde: ${fmt(S.best)} m`;$('fFl').textContent='+'+fmt(G.v.flags);$('fCo').textContent=G.v.cortes;$('fCb').textContent=G.v.combo;
   $('fMis').innerHTML=nv.map(m=>misHtml(m,1)).join('')+ativas().slice(0,Math.max(1,3-nv.length)).map(m=>misHtml(m)).join('')}
 function chao(){const a=document.querySelector('.acoes').getBoundingClientRect(),b=$('stage').getBoundingClientRect();if(a.height)G.chao=clamp(H-((a.top-b.top)*W/b.width+144),40,150)}
-function menu(){G.est='menu';G.pausa=0;G.sobe=0;G.alt=0;G.zona=0;G.vel=0;G.boss=null;G.raj=G.ima=G.inv=0;ent=[];nuvs=[];for(let i=0;i<4;i++)poeNuvem(0,rnd(H*.06,H*.42));P.x=236;P.y=H*.43;P.cauda.forEach((n,i)=>{n.x=P.x;n.y=P.y+31+i*7.6});P.ang=0;for(const i of['hud','fim','pause','loja','miss'])$(i).hidden=true;$('menu').hidden=false;chao();$('mRec').textContent=S.best?`Recorde: ${fmt(S.best)} m`:'';$('mFl').textContent=fmt(S.fl);$('zona').classList.remove('go');$('dica').classList.remove('on')}
+function menu(){G.est='menu';txt=[];par=[];cv.style.cursor='';G.pausa=0;G.sobe=0;G.alt=0;G.zona=0;G.vel=0;G.boss=null;G.raj=G.ima=G.inv=0;ent=[];nuvs=[];for(let i=0;i<4;i++)poeNuvem(0,rnd(H*.06,H*.42));P.x=236;P.y=H*.43;P.cauda.forEach((n,i)=>{n.x=P.x;n.y=P.y+31+i*7.6});P.ang=0;for(const i of['hud','fim','pause','loja','miss'])$(i).hidden=true;$('menu').hidden=false;chao();$('mRec').textContent=S.best?`Recorde: ${fmt(S.best)} m`:'';$('mFl').textContent=fmt(S.fl);$('zona').classList.remove('go');$('dica').classList.remove('on')}
 function pausar(){if(G.est!='voo'||G.pausa)return;G.pausa=1;$('pause').hidden=false;Som.vento(0)}
 let voltaP='menu';
 function loja(){voltaP=$('fim').hidden?'menu':'fim';$(voltaP).hidden=true;$('loja').hidden=false;listaLoja()}
@@ -670,22 +719,33 @@ for(const [i,k] of[['bMus','mus'],['bMus2','mus'],['bSom','som'],['bSom2','som']
 for(const i of['bGfx','bGfx2'])clica(i,()=>{S.max=S.max?0:1;aplicaGfx();salva();desenha(0)});
 clica('pausa',pausar);clica('bCont',()=>{$('pause').hidden=true;G.pausa=0;if(ptr)ptr=null});clica('bSair',()=>{$('pause').hidden=true;G.pausa=0;fim()});
 $('raj').addEventListener('pointerdown',e=>{e.stopPropagation();rajada()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){pausar();salva();Som.ctx&&Som.ctx.suspend()}else if(Som.ctx)Som.ctx.resume().catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pausar();salva();Som.ctx&&Som.ctx.suspend()}else{if(G.est=='voo')acesa(1);if(Som.ctx)Som.ctx.resume().catch(()=>{})}});
 // botão voltar do Android: devolve false quando pode fechar
-window.voltar=()=>{if(G.est=='voo'){if(G.pausa)$('bCont').click();else pausar();return true}if(!$('loja').hidden||!$('miss').hidden){document.querySelector('.tela:not([hidden]) [data-volta]').click();return true}if(G.est=='fim'){menu();return true}return false};
+window.voltar=()=>{if(performance.now()-escT<250&&escT)return escT=0,true;return volta()};
+function volta(){if(G.est=='voo'){if(G.pausa)$('bCont').click();else pausar();return true}if(!$('loja').hidden||!$('miss').hidden){document.querySelector('.tela:not([hidden]) [data-volta]').click();return true}if(G.est=='fim'){menu();return true}return false}
 
 // ---------- dedo e teclado ----------
-let ptr=null,tapT=0,tapX=0,tapY=0;const tec={x:0,y:0};
-cv.addEventListener('pointerdown',e=>{Som.liga();const a=performance.now();if(ptr!==null&&ptr.id!==e.pointerId){rajada();return}
+let modo='toque',ptr=null,tapT=0,tapX=0,tapY=0;const tec={x:0,y:0};
+document.addEventListener('pointerdown',e=>{if(e.isTrusted){Ctl.uso=0;Ctl.foca(null);modo=e.pointerType=='mouse'?'mouse':'toque'}},true);
+cv.addEventListener('pointerdown',e=>{Som.liga();if(e.pointerType=='mouse'){if(G.est=='voo')rajada();return}const a=performance.now();if(ptr!==null&&ptr.id!==e.pointerId){rajada();return}
   if(a-tapT<280&&Math.hypot(e.clientX-tapX,e.clientY-tapY)<70)rajada();ptr={id:e.pointerId,x:e.clientX,y:e.clientY,t:a,m:0};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
 cv.addEventListener('pointermove',e=>{if(!ptr||ptr.id!==e.pointerId)return;const k=W/cv.clientWidth*1.3,dx=e.clientX-ptr.x,dy=e.clientY-ptr.y;ptr.x=e.clientX;ptr.y=e.clientY;ptr.m+=Math.abs(dx)+Math.abs(dy);if(G.est=='voo'&&!G.pausa){P.tx+=dx*k;P.ty+=dy*k;if(!S.tut&&ptr.m>60)S.tut=1}});
 const solto=e=>{if(!ptr||ptr.id!==e.pointerId)return;const a=performance.now();if(a-ptr.t<220&&ptr.m<14){tapT=a;tapX=e.clientX;tapY=e.clientY}ptr=null};
 cv.addEventListener('pointerup',solto);cv.addEventListener('pointercancel',solto);
 document.addEventListener('touchmove',e=>{if(!e.target.closest('.rol'))e.preventDefault()},{passive:false});for(const n of['gesturestart','contextmenu','dblclick'])document.addEventListener(n,e=>e.preventDefault());
 document.addEventListener('pointerup',()=>Som.liga());
-const TC={ArrowLeft:['x',-1],a:['x',-1],ArrowRight:['x',1],d:['x',1],ArrowUp:['y',-1],w:['y',-1],ArrowDown:['y',1],s:['y',1]};
-addEventListener('keydown',e=>{const k=TC[e.key];if(k)tec[k[0]]=k[1];if(e.key==' '&&G.est=='voo'){e.preventDefault();rajada()}if(e.key=='Escape'||e.key=='p')G.pausa?$('bCont').click():pausar()});
-addEventListener('keyup',e=>{const k=TC[e.key];if(k&&tec[k[0]]==k[1])tec[k[0]]=0});
+// teclado e mouse (no PC ou pelo scrcpy): setas/WASD guiam, Espaço ou Enter solta a rajada, Esc ou P pausa
+const TC={arrowleft:['x',-1],a:['x',-1],arrowright:['x',1],d:['x',1],arrowup:['y',-1],w:['y',-1],arrowdown:['y',1],s:['y',1]},segura=new Set();
+let escT=0;const eixos=()=>{tec.x=tec.y=0;for(const k of segura)tec[TC[k][0]]=TC[k][1]};
+addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey)return;const k=(e.key||'').toLowerCase(),d=TC[k],ok=k==' '||k=='enter',voa=G.est=='voo'&&!G.pausa;if(!d&&!ok&&k!='escape'&&k!='p')return;
+  e.preventDefault();Som.liga();modo='tec';if(document.activeElement&&document.activeElement!=document.body)document.activeElement.blur();
+  if(d&&!e.repeat){segura.delete(k);segura.add(k);eixos()}
+  if(k=='escape'||k=='p'){if(e.repeat)return;escT=performance.now();if(G.est=='voo')G.pausa?$('bCont').click():pausar();else if(k=='escape')volta();return}
+  if(voa){if(ok&&!e.repeat)rajada();return}
+  const bs=Ctl.botoes();if(!bs.length)return;const novo=!bs.includes(Ctl.f);if(novo)Ctl.foca(bs.find(b=>b.matches('.sel'))||bs.find(b=>b.matches('.pri'))||bs[0]);
+  if(d&&!novo)Ctl.anda(bs,d[0]=='x'?d[1]:0,d[0]=='y'?d[1]:0);if(ok&&!e.repeat)Ctl.aperta()});
+addEventListener('keyup',e=>{if(segura.delete((e.key||'').toLowerCase()))eixos()});addEventListener('blur',()=>{segura.clear();eixos()});
+cv.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||G.est!='voo'||G.pausa)return;modo='mouse';const r=cv.getBoundingClientRect(),k=W/r.width;P.tx=(e.clientX-r.left)*k;P.ty=(e.clientY-r.top)*k;S.tut=Math.max(S.tut,1)});
 addEventListener('resize',()=>{medida();if(G.est=='menu')chao();if(G.est!='menu')P.ty=clamp(P.ty||0,120,H-90)});
 
 // ---------- começa ----------
