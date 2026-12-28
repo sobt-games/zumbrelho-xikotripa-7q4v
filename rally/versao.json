@@ -1,7 +1,19 @@
 {
-  "versao": "1.4.4",
-  "arquivo": "rally-1.4.4.pck",
-  "sha256": "ab32ffcdd40bc9816cd51b84237818c50f9c69ec7d4198b7d4b5450cd7067e28",
+  "versao": "1.4.5",
+  "arquivo": "rally-1.4.5.pck",
+  "sha256": "ae48e1fc4bf6f597cbdf54961ac76da01dfa8efb92ec8f7d9272bba1fee64b7b",
   "exe_minimo": "1.2",
-  "notas": "Placa mais leve, sem gotas na lente e dica do freio de mão"
+  "notas": "Bots, motor que se atualiza sozinho, física nova e botões à sua escolha",
+  "motor": {
+    "versao": "1.4.5",
+    "minimo": "1.4.3",
+    "partes": [
+      "https://sobt-games.github.io/zumbrelho-xikotripa-7q4v/rally/motor/RallyGeada-1.4.5-Windows.zip.00",
+      "https://sobt-games.github.io/zumbrelho-xikotripa-7q4v/rally/motor/RallyGeada-1.4.5-Windows.zip.01",
+      "https://sobt-games.github.io/zumbrelho-xikotripa-7q4v/rally/motor/RallyGeada-1.4.5-Windows.zip.02"
+    ],
+    "sha256": "e1efe94ce5578f87cee0f85764849f1c10d2cd4274ce82ea2855161531e3bc6b",
+    "exe_sha256": "44fb4bdf610070c9af5c6b9d23703f08885a8dfd0b50c2bc2e92b95da66d22c7",
+    "bytes": 132916668
+  }
 }
