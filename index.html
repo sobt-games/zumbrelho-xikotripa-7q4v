@@ -423,9 +423,16 @@ window.ctrlApk=(id,x,y,m)=>{const b=i=>!!(m>>i&1);Ctl.apk=id===null?null:{id,x,y
 let trava=null;async function acesa(l){try{if(l&&!trava&&navigator.wakeLock){trava=await navigator.wakeLock.request('screen');trava.addEventListener('release',()=>trava=null)}else if(!l&&trava){trava.release();trava=null}}catch(e){trava=null}}
 
 // ---------- progresso salvo ----------
-const CH='pipa-livre-1',VER='8c5db07ca4';
+const CH='pipa-livre-1',VER='3bb385ce58';
 // APK até a 1.2 guardava tudo em outro endereço; na primeira abertura da versão nova o app entrega o save e a conta de lá
-try{if(window.Casca&&Casca.saveAntigo){const a=Casca.saveAntigo();if(a){const o=JSON.parse(a);for(const k in o)if(/^(pipa-livre-1|firebase:authUser:)/.test(k)&&localStorage.getItem(k)===null)localStorage.setItem(k,o[k]);if(!o[CH]||localStorage.getItem(CH))Casca.saveOk()}}}catch(e){console.warn(e)}
+// Se já houver save novo, junta os dois em vez de escolher um. O aviso saveOk garante que só acontece uma vez.
+function juntaSave(a,b){if(!b)return a;const pend=a.pend?a.pend.d:0;let fl=(a.fl||0)+(b.fl||0);
+  if(b.uid&&a.uid&&a.uid!=b.uid)return b;                       // contas diferentes: vale a que está aberta
+  if(b.uid&&a.uid)fl=(b.fl||0)+(a.fl||0)-(a.syn||0)+pend;       // mesma conta: soma só o que ainda não tinha subido
+  const c=b.uid?b:a,r=Object.assign({},a,b,{fl:Math.max(0,fl)});for(const k of['uid','dev','syn','n','pend','novo'])if(c[k]!==undefined)r[k]=c[k];else delete r[k];
+  for(const k of['best','voos','tut'])r[k]=Math.max(a[k]||0,b[k]||0);for(const k of['tem','feitas'])r[k]=[...new Set([...(a[k]||[]),...(b[k]||[])])];r.mis=Object.assign({},a.mis);for(const k in b.mis||{})r.mis[k]=Math.max(r.mis[k]||0,b.mis[k]);if(!b.pipa)r.pipa=a.pipa||0;return r}
+try{if(window.Casca&&Casca.saveAntigo){const a=Casca.saveAntigo();if(a){const o=JSON.parse(a),L=localStorage;for(const k in o)if(k!=CH&&/^(pipa-livre-1\.|firebase:authUser:)/.test(k)&&L.getItem(k)===null)L.setItem(k,o[k]);
+  if(o[CH]){const v=JSON.parse(o[CH]),n=JSON.parse(L.getItem(CH)||'null');if(n&&n.uid&&v.uid&&n.uid!=v.uid&&L.getItem(CH+'.'+v.uid)===null)L.setItem(CH+'.'+v.uid,o[CH]);L.setItem(CH,JSON.stringify(juntaSave(v,n)))}Casca.saveOk()}}}catch(e){console.warn(e)}
 const S=Object.assign({fl:0,best:0,pipa:0,tem:[0],mis:{},feitas:[],som:1,mus:1,max:null,tut:0,voos:0},(()=>{try{return JSON.parse(localStorage.getItem(CH))||{}}catch(e){return{}}})());
 const salva=()=>{try{localStorage.setItem(CH,JSON.stringify(S))}catch(e){}};
 const ehIphone=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
