@@ -1,7 +1,7 @@
 {
-  "versao": "1.4.2",
-  "arquivo": "rally-1.4.2.pck",
-  "sha256": "c9341c1768d6cfd8d2380685d0015bc0b8e9abda3459b32cac619b5a8c21b7b5",
+  "versao": "1.4.3",
+  "arquivo": "rally-1.4.3.pck",
+  "sha256": "223816290d716d4d9b137453af24c850149a0c99d49eab1df87506cea92acb6d",
   "exe_minimo": "1.2",
-  "notas": "Tela Direção: volante, buzina, dificuldade e sensibilidade"
+  "notas": "Modo Super mais leve; DirectX 12 e FSR 3 no .exe novo"
 }
