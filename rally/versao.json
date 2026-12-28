@@ -1,7 +1,7 @@
 {
-  "versao": "1.4",
-  "arquivo": "rally-1.4.pck",
-  "sha256": "5f30c71a396fac3e49d603509af00146ff8ff90cba04c80ff0d1b8badef9f777",
+  "versao": "1.4.1",
+  "arquivo": "rally-1.4.1.pck",
+  "sha256": "011148b80bd84bbe52443234d4b851c5c8145f9d33cda091c5bfccb317cf0fef",
   "exe_minimo": "1.2",
-  "notas": "Mais leve, sem mortal, música, câmera na tecla C e réguas de resolução"
+  "notas": "Menu e pausa leves, limite de FPS, R recomeça, teste com CPU e placa"
 }
