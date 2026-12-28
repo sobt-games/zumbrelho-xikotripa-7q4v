@@ -1,7 +1,7 @@
 {
-  "versao": "1.4.4",
-  "arquivo": "rally-1.4.4.pck",
-  "sha256": "ab32ffcdd40bc9816cd51b84237818c50f9c69ec7d4198b7d4b5450cd7067e28",
+  "versao": "1.4.1",
+  "arquivo": "rally-1.4.1.pck",
+  "sha256": "011148b80bd84bbe52443234d4b851c5c8145f9d33cda091c5bfccb317cf0fef",
   "exe_minimo": "1.2",
-  "notas": "Placa mais leve, sem gotas na lente e dica do freio de mão"
+  "notas": "Menu e pausa leves, limite de FPS, R recomeça, teste com CPU e placa"
 }
