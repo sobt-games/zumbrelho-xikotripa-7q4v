@@ -1,9 +1,9 @@
 {
-  "versao": "1.4.6",
-  "arquivo": "rally-1.4.6.pck",
-  "sha256": "56a46f0814ead94012961756c4853fbe63c44e3ccf770362d4ac60d5cdd2e066",
+  "versao": "1.4.7",
+  "arquivo": "rally-1.4.7.pck",
+  "sha256": "ba51e16f82683e5992e616fe19de4d19cc8bd6e35f7272fed3e49a2fdab41e1b",
   "exe_minimo": "1.2",
-  "notas": "Modo destruição, botão Procurar atualização e menu arrumado",
+  "notas": "Moedas, garagem e loja com quatro carros",
   "motor": {
     "versao": "1.4.5",
     "minimo": "1.4.3",
