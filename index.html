@@ -423,7 +423,7 @@ window.ctrlApk=(id,x,y,m)=>{const b=i=>!!(m>>i&1);Ctl.apk=id===null?null:{id,x,y
 let trava=null;async function acesa(l){try{if(l&&!trava&&navigator.wakeLock){trava=await navigator.wakeLock.request('screen');trava.addEventListener('release',()=>trava=null)}else if(!l&&trava){trava.release();trava=null}}catch(e){trava=null}}
 
 // ---------- progresso salvo ----------
-const CH='pipa-livre-1',VER='3bb385ce58';
+const CH='pipa-livre-1',VER='ba824d90e1';
 // APK até a 1.2 guardava tudo em outro endereço; na primeira abertura da versão nova o app entrega o save e a conta de lá
 // Se já houver save novo, junta os dois em vez de escolher um. O aviso saveOk garante que só acontece uma vez.
 function juntaSave(a,b){if(!b)return a;const pend=a.pend?a.pend.d:0;let fl=(a.fl||0)+(b.fl||0);
@@ -478,7 +478,7 @@ function novoVoo(){
   ent=[];txt=[];P.tx=P.x;P.ty=P.y;linhaSolta={t:0,x:P.x,y:P.y+30};
   $('menu').hidden=$('fim').hidden=true;$('hud').hidden=false;$('boss').hidden=true;
   $('vidas').innerHTML='<i class="on"></i>'.repeat(G.vmax);hud(1);Som.fx('linha');Gpu.onda(P.x/W,P.y/H,1);
-  acesa(1);cv.style.cursor='none';zonaMostra(0);if(S.tut<1)setTimeout(()=>dica(fala({ctl:'Guie com o analógico',tec:'Guie com as setas ou WASD',mouse:'Mexa o mouse para guiar',toque:'Arraste o dedo para guiar'}),4200),900);
+  acesa(1);zonaMostra(0);if(S.tut<1)setTimeout(()=>dica(fala({ctl:'Guie com o analógico',tec:'Guie com as setas ou WASD',mouse:'Guie com as setas ou WASD',toque:'Arraste o dedo para guiar'}),4200),900);
 }
 function zonaMostra(i,txtO){const e=$('zona');e.textContent=txtO||Z[i].n;e.classList.remove('go');void e.offsetWidth;e.classList.add('go')}
 const fala=o=>o[modo]||o.toque;
@@ -568,7 +568,7 @@ function passo(dt){
     if(G.boss)chefe(G.boss,dt);
     else{G.prox-=ds;if(G.prox<=0)proximo();}
     if((G.pwT-=dt)<=0){G.pwT=rnd(15,22);ent.push({t:'pw',k:G.vidas<G.vmax&&Math.random()<.6?'vida':pick(['ima','vento']),x:rnd(50,W-50),y:-40,r:22})}
-    if(!cheio&&G.en>=1){Som.fx('pw');if(S.tut<3)dica(fala({ctl:`Aperte ${Ctl.botao()}: rajada!`,tec:'Aperte Espaço: rajada!',mouse:'Clique: rajada!',toque:'Toque duas vezes: rajada!'}),4500)}
+    if(!cheio&&G.en>=1){Som.fx('pw');if(S.tut<3)dica(fala({ctl:`Aperte ${Ctl.botao()}: rajada!`,tec:'Aperte Espaço: rajada!',mouse:'Aperte Espaço ou clique: rajada!',toque:'Toque duas vezes: rajada!'}),4500)}
   }
   if(G.est=='cai'){G.morreT+=dt;G.vel=lerp(G.vel,0,1-Math.exp(-dt*3));P.y+=dt*(G.morreT*520-150);P.x+=G.vx*dt;P.ang+=dt*7;G.sobe+=G.vel*dt;if(G.morreT>1.5)fim()}
   if(G.est=='menu'||G.est=='fim'){G.vel=lerp(G.vel||0,0,.05);if(G.est=='menu'&&G.sobe>0)G.sobe=0}
@@ -710,11 +710,11 @@ function hud(f){const a=G.alt|0;if(f||a!=hA)$('alt').firstElementChild.textConte
 const fmt=n=>Math.floor(n).toLocaleString('pt-BR');
 function atualizaMis(){const novas=[];for(const m of ativas()){const v=G.v[m.k]||0;if(m.v)S.mis[m.id]=Math.max(S.mis[m.id]||0,Math.floor(v));else S.mis[m.id]=(S.mis[m.id]||0)+v;if(S.mis[m.id]>=m.n){S.feitas.push(m.id);S.fl+=m.p;novas.push(m)}}return novas}
 const misHtml=(m,ok)=>{const v=Math.min(m.n,S.mis[m.id]||0);return`<div class="mis${ok?' ok':''}"><p><span>${ok?'Feita: ':''}${m.t}</span><span><i class="fl"></i>${m.p}</span></p>${ok?'':`<div><i style="width:${v/m.n*100}%"></i></div>`}</div>`};
-function fim(){if(G.est=='fim')return;acesa(0);G.est='fim';cv.style.cursor='';S.voos++;const rec=G.alt>S.best&&G.alt>=1;if(rec)S.best=Math.floor(G.alt);S.fl+=G.v.flags;const nv=atualizaMis();salva();window.Conta&&Conta.sobeLogo();
+function fim(){if(G.est=='fim')return;acesa(0);G.est='fim';S.voos++;const rec=G.alt>S.best&&G.alt>=1;if(rec)S.best=Math.floor(G.alt);S.fl+=G.v.flags;const nv=atualizaMis();salva();window.Conta&&Conta.sobeLogo();
   $('hud').hidden=true;$('fim').hidden=false;$('dica').classList.remove('on');$('zona').classList.remove('go');$('fimAlt').innerHTML=fmt(G.alt)+'<small> m</small>';$('fimRec').textContent=rec?'Novo recorde!':`Recorde: ${fmt(S.best)} m`;$('fFl').textContent='+'+fmt(G.v.flags);$('fCo').textContent=G.v.cortes;$('fCb').textContent=G.v.combo;
   $('fMis').innerHTML=nv.map(m=>misHtml(m,1)).join('')+ativas().slice(0,Math.max(1,3-nv.length)).map(m=>misHtml(m)).join('')}
 function chao(){const a=document.querySelector('.acoes').getBoundingClientRect(),b=$('stage').getBoundingClientRect();if(a.height)G.chao=clamp(H-((a.top-b.top)*W/b.width+144),40,150)}
-function menu(){G.est='menu';txt=[];par=[];cv.style.cursor='';G.pausa=0;G.sobe=0;G.alt=0;G.zona=0;G.vel=0;G.boss=null;G.raj=G.ima=G.inv=0;ent=[];nuvs=[];for(let i=0;i<4;i++)poeNuvem(0,rnd(H*.06,H*.42));P.x=236;P.y=H*.43;P.cauda.forEach((n,i)=>{n.x=P.x;n.y=P.y+31+i*7.6});P.ang=0;for(const i of['hud','fim','pause','loja','miss','conta'])$(i).hidden=true;$('menu').hidden=false;chao();$('mRec').textContent=S.best?`Recorde: ${fmt(S.best)} m`:'';$('mFl').textContent=fmt(S.fl);$('zona').classList.remove('go');$('dica').classList.remove('on');novidade()}
+function menu(){G.est='menu';txt=[];par=[];G.pausa=0;G.sobe=0;G.alt=0;G.zona=0;G.vel=0;G.boss=null;G.raj=G.ima=G.inv=0;ent=[];nuvs=[];for(let i=0;i<4;i++)poeNuvem(0,rnd(H*.06,H*.42));P.x=236;P.y=H*.43;P.cauda.forEach((n,i)=>{n.x=P.x;n.y=P.y+31+i*7.6});P.ang=0;for(const i of['hud','fim','pause','loja','miss','conta'])$(i).hidden=true;$('menu').hidden=false;chao();$('mRec').textContent=S.best?`Recorde: ${fmt(S.best)} m`:'';$('mFl').textContent=fmt(S.fl);$('zona').classList.remove('go');$('dica').classList.remove('on');novidade()}
 // Atualização: no menu, vê se o site já tem versão nova e troca sozinho. Nunca no meio de um voo; o save fica no aparelho.
 let olhou=-1e9;async function novidade(){if(VER.length!=10||performance.now()-olhou<60e3)return;olhou=performance.now();
   try{const v=(await(await fetch('versao.txt',{cache:'no-store'})).text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v==VER||sessionStorage.getItem('pipa-v')==v||G.est!='menu'||$('menu').hidden)return;sessionStorage.setItem('pipa-v',v);salva();location.replace('./?v='+v)}catch(e){}}
@@ -748,7 +748,7 @@ const solto=e=>{if(!ptr||ptr.id!==e.pointerId)return;const a=performance.now();i
 cv.addEventListener('pointerup',solto);cv.addEventListener('pointercancel',solto);
 document.addEventListener('touchmove',e=>{if(!e.target.closest('.rol'))e.preventDefault()},{passive:false});for(const n of['gesturestart','contextmenu','dblclick'])document.addEventListener(n,e=>e.preventDefault());
 document.addEventListener('pointerup',()=>Som.liga());
-// teclado e mouse (no PC ou pelo scrcpy): setas/WASD guiam, Espaço ou Enter solta a rajada, Esc ou P pausa
+// teclado (no PC ou pelo scrcpy; o mouse não guia a pipa, só clica): setas/WASD guiam, Espaço ou Enter solta a rajada, Esc ou P pausa
 const TC={arrowleft:['x',-1],a:['x',-1],arrowright:['x',1],d:['x',1],arrowup:['y',-1],w:['y',-1],arrowdown:['y',1],s:['y',1]},segura=new Set();
 let escT=0;const eixos=()=>{tec.x=tec.y=0;for(const k of segura)tec[TC[k][0]]=TC[k][1]};
 addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey)return;const k=(e.key||'').toLowerCase(),d=TC[k],ok=k==' '||k=='enter',voa=G.est=='voo'&&!G.pausa;if(!d&&!ok&&k!='escape'&&k!='p')return;
@@ -759,7 +759,6 @@ addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey)return;const k=
   const bs=Ctl.botoes();if(!bs.length)return;const novo=!bs.includes(Ctl.f);if(novo)Ctl.foca(bs.find(b=>b.matches('.sel'))||bs.find(b=>b.matches('.pri'))||bs[0]);
   if(d&&!novo)Ctl.anda(bs,d[0]=='x'?d[1]:0,d[0]=='y'?d[1]:0);if(ok&&!e.repeat)Ctl.aperta()});
 addEventListener('keyup',e=>{if(segura.delete((e.key||'').toLowerCase()))eixos()});addEventListener('blur',()=>{segura.clear();eixos()});
-cv.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||G.est!='voo'||G.pausa)return;modo='mouse';const r=cv.getBoundingClientRect(),k=W/r.width;P.tx=(e.clientX-r.left)*k;P.ty=(e.clientY-r.top)*k;S.tut=Math.max(S.tut,1)});
 addEventListener('resize',()=>{medida();if(G.est=='menu')chao();if(G.est!='menu')P.ty=clamp(P.ty||0,120,H-90)});
 
 // ---------- conta (opcional) ----------
