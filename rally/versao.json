@@ -1,9 +1,9 @@
 {
-  "versao": "1.5",
-  "arquivo": "rally-1.5.pck",
-  "sha256": "15c85638d9fe57d80be08dcbb180fdffedc25d2feaffd703dc1674944e841ef9",
+  "versao": "1.5.1",
+  "arquivo": "rally-1.5.1.pck",
+  "sha256": "1465ff303fa28c602f4ed2f6888356b0669a6c066a99d86d11a4b0800fb09447",
   "exe_minimo": "1.2",
-  "notas": "Três mapas novos: Planalto Branco, Vale do Lago e Floresta Fechada, cada um com recorde e fantasma. Menos engasgo das marcas de pneu.",
+  "notas": "Campanha contra os bots: 4 copas, 16 provas e 48 estrelas",
   "motor": {
     "versao": "1.4.8",
     "minimo": "1.4.8",
