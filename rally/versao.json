@@ -1,9 +1,9 @@
 {
-  "versao": "1.4.8",
-  "arquivo": "rally-1.4.8.pck",
-  "sha256": "644b86542b7dc2b960041ec2ca33fd2f8ec4783ebefd639ea9f922e7ce4b5b40",
+  "versao": "1.4.9",
+  "arquivo": "rally-1.4.9.pck",
+  "sha256": "1c02ee77d6fe9cc7593c6aee1fac15c6a0fb7687b405ed4b28158c11156792ee",
   "exe_minimo": "1.2",
-  "notas": "Perfis em Opções > Dados, conta Google opcional e motor corrigido para o Ultra multi-núcleo",
+  "notas": "Montanhas mais leves em camadas, com Fundo volumétrico nas opções de Gráficos",
   "motor": {
     "versao": "1.4.8",
     "minimo": "1.4.8",
