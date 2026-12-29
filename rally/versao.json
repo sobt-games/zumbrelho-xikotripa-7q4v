@@ -1,9 +1,9 @@
 {
-  "versao": "1.4.9",
-  "arquivo": "rally-1.4.9.pck",
-  "sha256": "1c02ee77d6fe9cc7593c6aee1fac15c6a0fb7687b405ed4b28158c11156792ee",
+  "versao": "1.5",
+  "arquivo": "rally-1.5.pck",
+  "sha256": "15c85638d9fe57d80be08dcbb180fdffedc25d2feaffd703dc1674944e841ef9",
   "exe_minimo": "1.2",
-  "notas": "Montanhas mais leves em camadas, com Fundo volumétrico nas opções de Gráficos",
+  "notas": "Três mapas novos: Planalto Branco, Vale do Lago e Floresta Fechada, cada um com recorde e fantasma. Menos engasgo das marcas de pneu.",
   "motor": {
     "versao": "1.4.8",
     "minimo": "1.4.8",
