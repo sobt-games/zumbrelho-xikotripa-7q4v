@@ -1,19 +1,19 @@
 {
-  "versao": "1.4.7",
-  "arquivo": "rally-1.4.7.pck",
-  "sha256": "ba51e16f82683e5992e616fe19de4d19cc8bd6e35f7272fed3e49a2fdab41e1b",
+  "versao": "1.4.8",
+  "arquivo": "rally-1.4.8.pck",
+  "sha256": "644b86542b7dc2b960041ec2ca33fd2f8ec4783ebefd639ea9f922e7ce4b5b40",
   "exe_minimo": "1.2",
-  "notas": "Moedas, garagem e loja com quatro carros",
+  "notas": "Perfis em Opções > Dados, conta Google opcional e motor corrigido para o Ultra multi-núcleo",
   "motor": {
-    "versao": "1.4.5",
-    "minimo": "1.4.3",
+    "versao": "1.4.8",
+    "minimo": "1.4.8",
     "partes": [
-      "https://sobt-games.github.io/zumbrelho-xikotripa-7q4v/rally/motor/RallyGeada-1.4.5-Windows.zip.00",
-      "https://sobt-games.github.io/zumbrelho-xikotripa-7q4v/rally/motor/RallyGeada-1.4.5-Windows.zip.01",
-      "https://sobt-games.github.io/zumbrelho-xikotripa-7q4v/rally/motor/RallyGeada-1.4.5-Windows.zip.02"
+      "https://sobt-games.github.io/zumbrelho-xikotripa-7q4v/rally/motor/RallyGeada-1.4.8-Windows.zip.00",
+      "https://sobt-games.github.io/zumbrelho-xikotripa-7q4v/rally/motor/RallyGeada-1.4.8-Windows.zip.01",
+      "https://sobt-games.github.io/zumbrelho-xikotripa-7q4v/rally/motor/RallyGeada-1.4.8-Windows.zip.02"
     ],
-    "sha256": "e1efe94ce5578f87cee0f85764849f1c10d2cd4274ce82ea2855161531e3bc6b",
-    "exe_sha256": "44fb4bdf610070c9af5c6b9d23703f08885a8dfd0b50c2bc2e92b95da66d22c7",
-    "bytes": 132916668
+    "sha256": "b36e17656def51c993b3732b4197a959b7b41cc0925b1f1aefbaf84b62e4acff",
+    "exe_sha256": "e53786df28f8af92dd159a026428566305967c99494e0ddb45c74adaad95c6f4",
+    "bytes": 137164390
   }
 }
