@@ -1,11 +1,11 @@
 {
-  "versao": "1.6.1",
-  "arquivo": "rally-1.6.1.pck",
-  "sha256": "cc6e0e0e231b2c2cd0a9f4fd3c2acacd7bbbc4c51ab0ce82c8601cd02de3b3e1",
-  "indice": "rally-1.6.1.json",
-  "indice_sha256": "e6827ede05282b9af0194431e1307a314b2784edf8f364400c331b7f7246735d",
+  "versao": "1.6.2",
+  "arquivo": "rally-1.6.2.pck",
+  "sha256": "6cb948c2af03b534a943b7f979f828a60d7bd427be97ff8377ae9b43ffa51463",
+  "indice": "rally-1.6.2.json",
+  "indice_sha256": "bd437ff551448469841cbc4207a54e0217d4764c4b87aba9214ef3f980f79133",
   "exe_minimo": "1.2",
-  "notas": "Online e rede local, DLSS para placas RTX e download que só baixa o que mudou",
+  "notas": "Volante responde mais rápido, seta no mapa e carrinho novo na tela Direção",
   "motor": {
     "versao": "1.6.1",
     "minimo": "1.4.8",
