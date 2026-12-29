@@ -1,9 +1,9 @@
 {
-  "versao": "1.4.5",
-  "arquivo": "rally-1.4.5.pck",
-  "sha256": "ae48e1fc4bf6f597cbdf54961ac76da01dfa8efb92ec8f7d9272bba1fee64b7b",
+  "versao": "1.4.6",
+  "arquivo": "rally-1.4.6.pck",
+  "sha256": "56a46f0814ead94012961756c4853fbe63c44e3ccf770362d4ac60d5cdd2e066",
   "exe_minimo": "1.2",
-  "notas": "Bots, motor que se atualiza sozinho, física nova e botões à sua escolha",
+  "notas": "Modo destruição, botão Procurar atualização e menu arrumado",
   "motor": {
     "versao": "1.4.5",
     "minimo": "1.4.3",
