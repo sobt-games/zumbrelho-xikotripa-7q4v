@@ -61,6 +61,7 @@ p{margin:0;text-wrap:pretty}.azul{color:var(--azul);font-size:17px}
 <section id="ajus" hidden><div style="display:flex;justify-content:space-between;align-items:center"><h2>Ajustes</h2><button id="fecha" style="min-height:48px;padding:0 20px;border-radius:10px;background:var(--lar);color:#1a0a00">Pronto</button></div><div class="g">
 <button class="op" role="switch" data-k="auto"><span>Aceleração automática<small>Acelera sozinho. Se bater e prender, freia e dá ré.</small></span><i class="chave"></i></button>
 <div class="op"><span>Quanto girar<small>Do meio até o volante todo virado</small></span><span class="passo"><button data-p="-5" aria-label="Menos">−</button><output id="grau"></output><button data-p="5" aria-label="Mais">+</button></span></div>
+<div class="op"><span>Zona morta<small>Folga no meio, para não tremer</small></span><span class="passo"><button data-p="-0.5" aria-label="Menos folga">−</button><output id="morta"></output><button data-p="0.5" aria-label="Mais folga">+</button></span></div>
 <button class="op" role="switch" data-k="canhoto"><span>Trocar os lados<small>Acelerador na esquerda, freio na direita</small></span><i class="chave"></i></button>
 <button class="op" role="switch" data-k="vibra" id="vib"><span>Vibrar nas batidas<small>Só em celular que deixa a página vibrar</small></span><i class="chave"></i></button>
 <button class="op" role="switch" data-k="dedo"><span>Virar com o dedo<small>Sem sensor: arraste o volante da tela</small></span><i class="chave"></i></button>
@@ -69,7 +70,7 @@ p{margin:0;text-wrap:pretty}.azul{color:var(--azul);font-size:17px}
 <script>"use strict";
 const $=i=>document.getElementById(i),FP="BA:68:6C:9A:46:A2:31:64:CD:8A:8F:C3:07:00:A3:10:7D:33:53:96:94:C0:7F:AB:60:1F:8A:86:01:D6:46:23",PORTA=47790;
 const guarda={le(k,d){try{return JSON.parse(localStorage.getItem("rgv_"+k))??d}catch{return d}},poe(k,v){try{localStorage.setItem("rgv_"+k,JSON.stringify(v))}catch{}}};
-const cfg={auto:false,grau:50,canhoto:false,vibra:true,dedo:false,...guarda.le("cfg",{})};
+const cfg={auto:false,grau:50,morta:2,canhoto:false,vibra:true,dedo:false,...guarda.le("cfg",{})};
 let pcs=guarda.le("pcs",{}); // id -> {nome,marca,modelo,so,ip,p,k}
 const eu=(()=>{let u=navigator.userAgent,m=u.match(/Android[^;]*; ([^;)]+)/);return /iPhone/.test(u)?"iPhone":/iPad/.test(u)?"iPad":m&&m[1]!="K"?m[1].replace(/ Build.*/,"").slice(0,30):/Android/.test(u)?"Android":"Celular"})();
 const iphone=/iPhone|iPad/.test(navigator.userAgent),naTela=navigator.standalone||matchMedia("(display-mode:standalone)").matches;
@@ -113,7 +114,7 @@ function sensor(e){if(e.beta==null||e.gamma==null)return;temSensor=true;if(cfg.d
 deitado=Math.hypot(x,y)<.2;if(!deitado){const a=Math.atan2(y,x)*180/Math.PI-(base==90?0:180),t=e.timeStamp||performance.now();if(ultA==null){cru=volta360(a);fil=cru;taxa=0}else{const d=volta360(a-ultA),dt=lim(t-ultT,4,60);cru+=d;taxa+=(d/dt-taxa)*.5}
 cru=lim(cru,-170,170);ultA=a;ultT=t;const df=cru-fil;fil+=df*lim(Math.abs(df)/1.2,.15,1); // parado nao treme, mexendo nao atrasa
 ang=fil+(Math.abs(taxa)>.04?lim(taxa*18,-4,4):0)}calcula();envia()}
-function calcula(){if(cfg.dedo)val=dedoV;else{const a=ang-zero,m=Math.max(Math.abs(a)-.8,0)/(cfg.grau-.8);val=Math.sign(a)*Math.min(m,1)}}
+function calcula(){if(cfg.dedo)val=dedoV;else{const a=ang-zero,m=Math.max(Math.abs(a)-cfg.morta,0)/(cfg.grau*1.05-cfg.morta);val=Math.sign(a)*Math.min(m,1)}}
 const ap={acel:0,freio:0,mao:0},cont=new Uint8Array(8);let seq=0,ping=0,visto=0,painel=null,batida=-1,dirigindo=false,envT=0,resposta=0;
 const pac=new DataView(new ArrayBuffer(24));
 function envia(){if(!meu||!dirigindo)return;envT=performance.now();seq=seq+1&65535;pac.setUint8(0,1);pac.setUint16(1,seq,true);pac.setInt16(3,Math.round(val*32000),true);pac.setUint8(5,ap.acel?255:0);pac.setUint8(6,ap.freio?255:0);pac.setUint8(7,(ap.mao?1:0)|(cfg.auto?2:0)|4);pac.setUint32(8,(envT*10)>>>0,true);for(let i=0;i<8;i++)pac.setUint8(12+i,cont[i]);pac.setUint8(23,lim(Math.round(ping),0,255));meu.manda(pac.buffer)}
@@ -152,10 +153,10 @@ const toque=(e,f)=>e.addEventListener("pointerdown",v=>{v.preventDefault();f()})
 toque($("miolo"),()=>aperta(3));toque($("pau"),()=>aperta(1));toque($("cam"),()=>aperta(0));toque($("res"),()=>aperta(2));toque($("cen"),()=>{zero=lim(fil,-45,45);aviso("Este é o meio agora",1200)});
 $("setas").querySelectorAll("button").forEach(b=>toque(b,()=>aperta(+b.dataset.m)));
 // ---- ajustes
-function aplica(){document.querySelectorAll("[data-k]").forEach(b=>b.setAttribute("aria-checked",!!cfg[b.dataset.k]));$("grau").textContent=cfg.grau+"°";$("acelt").textContent=cfg.auto?"Automático":"Acelera";$("acels").textContent=cfg.auto?"o freio segura":"";$("acel").style.opacity=cfg.auto?.55:1;$("vib").hidden=!navigator.vibrate;guarda.poe("cfg",{...cfg,dedo:cfg.dedo&&temSensor});arruma()}
+function aplica(){document.querySelectorAll("[data-k]").forEach(b=>b.setAttribute("aria-checked",!!cfg[b.dataset.k]));$("grau").textContent=cfg.grau+"°";$("morta").textContent=cfg.morta+"°";$("acelt").textContent=cfg.auto?"Automático":"Acelera";$("acels").textContent=cfg.auto?"o freio segura":"";$("acel").style.opacity=cfg.auto?.55:1;$("vib").hidden=!navigator.vibrate;guarda.poe("cfg",{...cfg,dedo:cfg.dedo&&temSensor});arruma()}
 $("eng").onclick=()=>{$("ajus").hidden=false;$("setas").hidden=true};$("fecha").onclick=()=>{$("ajus").hidden=true};
 document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{cfg[b.dataset.k]=!cfg[b.dataset.k];if(b.dataset.k=="dedo")dedoV=0;aplica()});
-document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{cfg.grau=lim(cfg.grau+ +b.dataset.p,20,120);aplica()});
+document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const z=b.closest(".op").querySelector("output").id;cfg[z]=z=="grau"?lim(cfg.grau+ +b.dataset.p,20,120):lim(cfg.morta+ +b.dataset.p,0,10);aplica()});
 $("sai").onclick=()=>{dirigindo=false;meu?.fecha();meu=null;casa=true;achados.clear();desenha();$("ajus").hidden=true;$("fora").hidden=true;$("casa").hidden=false;document.exitFullscreen?.().catch(()=>{});removeEventListener("deviceorientation",sensor);procura()};
 document.addEventListener("visibilitychange",()=>{if(document.hidden){ap.acel=ap.freio=ap.mao=0;envia()}else if(dirigindo)acorda()});
 addEventListener("contextmenu",e=>e.preventDefault());for(const t of["gesturestart","dblclick"])addEventListener(t,e=>e.preventDefault(),{passive:false});
