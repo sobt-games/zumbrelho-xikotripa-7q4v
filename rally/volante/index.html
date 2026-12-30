@@ -23,6 +23,7 @@ p{margin:0;text-wrap:pretty}.azul{color:var(--azul);font-size:17px}
 #palco{position:absolute;left:50%;top:50%;background:radial-gradient(ellipse 60% 90% at 50% 58%,#16264d 0,#0a1228 55%,#050814 100%);touch-action:none;overflow:hidden}
 #palco *{touch-action:none}
 .pedal{position:absolute;bottom:0;width:27%;border-radius:18px;background:linear-gradient(#1a2647,#0d1730);border:2px solid #9cc4f540;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:italic 700 30px/1 G;text-transform:uppercase;color:#fff}
+#freio:not(.grande){font-size:24px;border-radius:14px}#freio:not(.grande) svg,#freio:not(.grande) small{display:none}#mao.grande{font:italic 700 30px/1 G;text-transform:uppercase;color:#fff;border-radius:18px;background:linear-gradient(#1a2647,#0d1730)}#mao.grande.on{background:#ffd152;color:#1a1200;transform:translateY(3px)}
 .pedal svg{width:44px;height:44px;opacity:.9}.pedal small{font:600 16px/1.1 G;text-transform:none;color:var(--azul)}
 #acel{border-color:#ff782980}.pedal.on{background:#e8eefc;color:#0a1228;transform:translateY(3px)}#acel.on{background:var(--lar);color:#1a0a00}.pedal.on small{color:inherit}
 #mao{position:absolute;width:27%;border-radius:14px;background:#0d1730;border:2px solid #9cc4f540;font-size:20px;color:var(--txt)}#mao.on{background:#ffd152;color:#1a1200}
@@ -66,6 +67,7 @@ p{margin:0;text-wrap:pretty}.azul{color:var(--azul);font-size:17px}
 <button class="op" role="switch" data-k="auto"><span>Aceleração automática<small>Se bater e prender, dá ré sozinho</small></span><i class="chave"></i></button>
 <div class="op"><span>Zona morta<small>Folga no meio</small></span><span class="passo"><button data-p="-0.5" aria-label="Menos folga">−</button><output id="morta"></output><button data-p="0.5" aria-label="Mais folga">+</button></span></div>
 <button class="op" role="switch" data-k="canhoto"><span>Trocar os lados<small>Acelerador na esquerda, freio na direita</small></span><i class="chave"></i></button>
+<button class="op" role="switch" data-k="maoG"><span>Trocar freio e freio de mão<small>O freio de mão fica com o botão grande</small></span><i class="chave"></i></button>
 <button class="op" role="switch" data-k="vibra" id="vib"><span>Vibrar nas batidas<small>Só em celular que deixa a página vibrar</small></span><i class="chave"></i></button>
 <button class="op" role="switch" data-k="dedo"><span>Virar com o dedo<small>Sem sensor: arraste o volante da tela</small></span><i class="chave"></i></button>
 <button class="op" id="sai"><span>Trocar de PC<small>Volta para a lista</small></span></button></div><div id="liga"></div></div></section>
@@ -73,7 +75,7 @@ p{margin:0;text-wrap:pretty}.azul{color:var(--azul);font-size:17px}
 <script>"use strict";
 const $=i=>document.getElementById(i),FP="BA:68:6C:9A:46:A2:31:64:CD:8A:8F:C3:07:00:A3:10:7D:33:53:96:94:C0:7F:AB:60:1F:8A:86:01:D6:46:23",PORTA=47790;
 const guarda={le(k,d){try{return JSON.parse(localStorage.getItem("rgv_"+k))??d}catch{return d}},poe(k,v){try{localStorage.setItem("rgv_"+k,JSON.stringify(v))}catch{}}};
-const cfg={auto:false,grau:50,morta:2,canhoto:false,vibra:true,dedo:false,...guarda.le("cfg",{})};
+const cfg={auto:false,grau:50,morta:2,canhoto:false,maoG:false,vibra:true,dedo:false,...guarda.le("cfg",{})};
 let pcs=guarda.le("pcs",{}); // id -> {nome,marca,modelo,so,ip,p,k}
 const eu=(()=>{let u=navigator.userAgent,m=u.match(/Android[^;]*; ([^;)]+)/);return /iPhone/.test(u)?"iPhone":/iPad/.test(u)?"iPad":m&&m[1]!="K"?m[1].replace(/ Build.*/,"").slice(0,30):/Android/.test(u)?"Android":"Celular"})();
 const iphone=/iPhone|iPad/.test(navigator.userAgent),naTela=navigator.standalone||matchMedia("(display-mode:standalone)").matches;
@@ -157,8 +159,8 @@ const giroTela=()=>screen.orientation?.angle??((window.orientation||0)+360)%360;
 function arruma(){if(!dirigindo)return;const q=$("sonda"),z=getComputedStyle(q),vw=innerWidth,vh=Math.min(innerHeight,q.offsetHeight||innerHeight),W=Math.max(vw,vh),H=Math.min(vw,vh),r=vw<vh?(base-giroTela()+360)%360||90:(base-giroTela()+360)%360==180?180:0,P=$("palco").style;P.width=W+"px";P.height=H+"px";P.top=vh/2+"px";P.transform=`translate(-50%,-50%) rotate(${r}deg)`;
 // bordas seguras, viradas junto com o desenho: cima, direita, baixo, esquerda
 const i=["Top","Right","Bottom","Left"].map(k=>parseFloat(z["padding"+k])||0),v=r/90,[t,d,b,e]=[0,1,2,3].map(k=>i[(k+v)%4]),mi=iphone?[14,44,20,44]:[12,14,14,14],T=Math.max(t,mi[0])+(iphone?8:0),D=Math.max(d,mi[1])+(iphone?10:0),B=Math.max(b,mi[2])+(iphone?8:0),E=Math.max(e,mi[3])+(iphone?10:0);
-const c=cfg.canhoto,A=H-T-52-12-B-10,L=Math.round(A*.76);for(const[i,esq]of[["freio",!c],["acel",c]]){const x=$(i).style;x.left=esq?E+"px":"auto";x.right=esq?"auto":D+"px";x.bottom=B+"px";x.height=L+"px"}
-const M=$("mao").style;M.left=c?"auto":E+"px";M.right=c?D+"px":"auto";M.bottom=B+L+10+"px";M.top="auto";M.height=A-L+"px";
+const c=cfg.canhoto,A=H-T-52-12-B-10,L=Math.round(A*.76);const G=cfg.maoG?"mao":"freio",P2=cfg.maoG?"freio":"mao";for(const i of["mao","freio"]){$(i).classList.toggle("grande",i==G);$(i).style.top="auto"}for(const[i,esq]of[[G,!c],["acel",c]]){const x=$(i).style;x.left=esq?E+"px":"auto";x.right=esq?"auto":D+"px";x.bottom=B+"px";x.height=L+"px"}
+const M=$(P2).style;M.left=c?"auto":E+"px";M.right=c?D+"px":"auto";M.bottom=B+L+10+"px";M.top="auto";M.height=A-L+"px";
 $("te").style.cssText=`left:${E}px;top:${T}px`;$("td").style.cssText=`right:${D}px;top:${T}px`;const R=$("roda").style;R.height=Math.min((H-T-B)*.76,W*.34)+"px";R.bottom=B+"px";$("mostra").style.top=T+"px";$("faixa").style.top=T+64+"px";$("ajus").style.padding=`${T}px ${D}px ${B}px ${E}px`}
 addEventListener("resize",arruma);addEventListener("orientationchange",()=>setTimeout(arruma,60));screen.orientation?.addEventListener?.("change",arruma);
 async function acorda(){try{if(!trava||trava.released)trava=await navigator.wakeLock?.request("screen")}catch{}}
