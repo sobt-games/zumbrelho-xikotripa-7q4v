@@ -1,11 +1,11 @@
 {
-  "versao": "1.6.4.15",
-  "arquivo": "rally-1.6.4.15.pck",
-  "sha256": "aa5a3d7bf668baaf16185dedbd73f8e4f612cac4369d85b011cfaaffdb4fa78e",
-  "indice": "rally-1.6.4.15.json",
-  "indice_sha256": "3a02ef21d1c0f180ab7cedd6d23276f6341072331534f7c4a7174fd9322513f5",
+  "versao": "1.6.4.16",
+  "arquivo": "rally-1.6.4.16.pck",
+  "sha256": "50fc05ff8204963c826419691afd45651afdff8bc1f6558ececdab25fb93ce70",
+  "indice": "rally-1.6.4.16.json",
+  "indice_sha256": "d2fad65103768aaa40d99eb45b9734d1a7342974c143bbe28654dcc9b14d77d8",
   "exe_minimo": "1.2",
-  "notas": "Rodas não somem nem teleportam com o FSR, quadro gerado sem imagem dobrada e carrinho de carregar mais limpo.",
+  "notas": "Câmera de dentro refeita, árvores e casas da 1.5 à escolha e botão em Gráficos que desliga as novidades.",
   "motor": {
     "versao": "1.6.4.13",
     "minimo": "1.6.4.13",
