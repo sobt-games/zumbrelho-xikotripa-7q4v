@@ -1,11 +1,11 @@
 {
-  "versao": "1.6.4.8",
-  "arquivo": "rally-1.6.4.8.pck",
-  "sha256": "6a362c13c451f79cb1a035ffb01b8ad5c0f760f05e5c5a2efcb254847b105a0f",
-  "indice": "rally-1.6.4.8.json",
-  "indice_sha256": "ca08e74926e113c35932d7d2b6f113b7269cb65fa89f5030ff4e822d6636a8cf",
+  "versao": "1.6.4.9",
+  "arquivo": "rally-1.6.4.9.pck",
+  "sha256": "878db4dc4fae3826f0f98f7811b648104dba9af303841ba03907e620608230bd",
+  "indice": "rally-1.6.4.9.json",
+  "indice_sha256": "93add802c26bad78e788fca17f2a71f6995bfcc4ffcb6adf68766397eb125d1e",
   "exe_minimo": "1.2",
-  "notas": "Geração de quadros e FSR 3 voltam a funcionar com o Ultra multi-núcleo, e o jogo confere os dois sozinho.",
+  "notas": "Não congela mais ao trocar efeitos. Câmera de dentro com mãos e retrovisores (tecla C) e neve nova.",
   "motor": {
     "versao": "1.6.4",
     "minimo": "1.6.4",
