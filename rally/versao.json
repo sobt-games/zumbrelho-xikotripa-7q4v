@@ -1,11 +1,11 @@
 {
-  "versao": "1.6.4.7.5",
-  "arquivo": "rally-1.6.4.7.5.pck",
-  "sha256": "1b2846b8593be375e3538827eac0932b55cd672b0853204eab6d0ec9812721f4",
-  "indice": "rally-1.6.4.7.5.json",
-  "indice_sha256": "41f4d1a733c2ca5615b967a176bdc1789f0ad2dfa2190f12c682efe2f60763a5",
+  "versao": "1.6.4.8",
+  "arquivo": "rally-1.6.4.8.pck",
+  "sha256": "6a362c13c451f79cb1a035ffb01b8ad5c0f760f05e5c5a2efcb254847b105a0f",
+  "indice": "rally-1.6.4.8.json",
+  "indice_sha256": "ca08e74926e113c35932d7d2b6f113b7269cb65fa89f5030ff4e822d6636a8cf",
   "exe_minimo": "1.2",
-  "notas": "Carros mais baratos na loja, cofre com novidade e o Trovão 350 patinando na neve.",
+  "notas": "Geração de quadros e FSR 3 voltam a funcionar com o Ultra multi-núcleo, e o jogo confere os dois sozinho.",
   "motor": {
     "versao": "1.6.4",
     "minimo": "1.6.4",
