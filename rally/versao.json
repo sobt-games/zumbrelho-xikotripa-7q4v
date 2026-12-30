@@ -1,11 +1,11 @@
 {
-  "versao": "1.6.4.11",
-  "arquivo": "rally-1.6.4.11.pck",
-  "sha256": "905dc42626d130b25d6a0e066945bdfd581b66876ceb7798be392514271c0f25",
-  "indice": "rally-1.6.4.11.json",
-  "indice_sha256": "93eaa574979d56a3101707b883e9b5bdb9e24d57c79474b0cf59d9facd89cc8d",
+  "versao": "1.6.4.12",
+  "arquivo": "rally-1.6.4.12.pck",
+  "sha256": "831d2dd3847b511f26dce6b2c62d28b614a0db71d5fa9a7eba56418180de43a5",
+  "indice": "rally-1.6.4.12.json",
+  "indice_sha256": "d2dc96f16b508a5e6b6f2eb3764254efa2e96c07ac129addff637bc2b21c2cb4",
   "exe_minimo": "1.2",
-  "notas": "CR Reflex: menos espera com o Ultra e a geração, liga no menu. Conserta um erro que fechava o jogo no menu.",
+  "notas": "Celular vira volante (Direção > Parear), carrinho no carregamento, réguas do motion blur e dos retrovisores.",
   "motor": {
     "versao": "1.6.4.11",
     "minimo": "1.6.4.11",
