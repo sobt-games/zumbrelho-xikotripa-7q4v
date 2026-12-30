@@ -1,26 +1,26 @@
 {
-  "versao": "1.6.4.16",
-  "arquivo": "rally-1.6.4.16.pck",
-  "sha256": "50fc05ff8204963c826419691afd45651afdff8bc1f6558ececdab25fb93ce70",
-  "indice": "rally-1.6.4.16.json",
-  "indice_sha256": "d2fad65103768aaa40d99eb45b9734d1a7342974c143bbe28654dcc9b14d77d8",
+  "versao": "1.6.4.17",
+  "arquivo": "rally-1.6.4.17.pck",
+  "sha256": "8ec0be3d928313a3211bf5be185e27cebf45aaa2d25b8d202b696ab334db6ee5",
+  "indice": "rally-1.6.4.17.json",
+  "indice_sha256": "b08702decd52d91ac5eaa3241a5b1b4176ae5d11a81a96779cdf4ef6e52aa16b",
   "exe_minimo": "1.2",
-  "notas": "Câmera de dentro refeita, árvores e casas da 1.5 à escolha e botão em Gráficos que desliga as novidades.",
+  "notas": "Carrinho do carregamento não congela mais e Teste do FSR em Opções, que acha sozinho o que derruba o FPS.",
   "motor": {
-    "versao": "1.6.4.13",
-    "minimo": "1.6.4.13",
+    "versao": "1.6.4.17",
+    "minimo": "1.6.4.17",
     "partes": [
-      "https://sobt-games.github.io/zumbrelho-xikotripa-7q4v/rally/motor/RallyGeada-1.6.4.13-Windows.zip.00",
-      "https://sobt-games.github.io/zumbrelho-xikotripa-7q4v/rally/motor/RallyGeada-1.6.4.13-Windows.zip.01"
+      "https://sobt-games.github.io/zumbrelho-xikotripa-7q4v/rally/motor/RallyGeada-1.6.4.17-Windows.zip.00",
+      "https://sobt-games.github.io/zumbrelho-xikotripa-7q4v/rally/motor/RallyGeada-1.6.4.17-Windows.zip.01"
     ],
     "tams": [
       103809024,
-      67236868
+      69479024
     ],
-    "sha256": "e054af36ca5179eb9878d68af3cd84b672faa9dbed82a3481c9c69df40d8fa0f",
-    "exe_sha256": "23afa1a8429ac2edf098eefc95c14cd63dfd8cd5d9e1af51a6acc776b15be1f9",
-    "bytes": 171045892,
-    "indice": "https://sobt-games.github.io/zumbrelho-xikotripa-7q4v/rally/motor/motor-1.6.4.13.json",
-    "indice_sha256": "df4133f3f4ff2ed146a6626294699f2a68e943d072a5826f018f8089ebbdde80"
+    "sha256": "80737772e8a4f274fc027686fbaaa60c3c07ec29628529b4203c4ab9ac2c2efd",
+    "exe_sha256": "e3539a62250a6686ae85a2cc9a5c78d67e780da7cdd63bd9f61204f3f358914e",
+    "bytes": 173288048,
+    "indice": "https://sobt-games.github.io/zumbrelho-xikotripa-7q4v/rally/motor/motor-1.6.4.17.json",
+    "indice_sha256": "ff3a6da1ee08fc91e43a40e9b07afcaa23b3afb49d551f99e4c356eff99a0cce"
   }
 }
