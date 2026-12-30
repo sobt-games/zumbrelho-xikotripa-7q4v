@@ -1,11 +1,11 @@
 {
-  "versao": "1.6.4",
-  "arquivo": "rally-1.6.4.pck",
-  "sha256": "08b04375d1485b90e2ecbb0062715c60c1ac20fbcb445079be522884bba9bdd3",
-  "indice": "rally-1.6.4.json",
-  "indice_sha256": "5261de9195c77879af8467252e523c427385113b7c15a76866fb75fa502d4348",
+  "versao": "1.6.4.5",
+  "arquivo": "rally-1.6.4.5.pck",
+  "sha256": "7848c17f0dc507f6ce7269ba64d9209df67787b5441683cde43fbc744adce34e",
+  "indice": "rally-1.6.4.5.json",
+  "indice_sha256": "dd91b9636f17e6ba4e695804f15a1e36c2a5fd6ef2c7ca4aeeb90b80435504ec",
   "exe_minimo": "1.2",
-  "notas": "Carros novos, bots mais espertos, copa liberada, câmera livre e motor que baixa direito. Aceite o motor novo no menu.",
+  "notas": "Download no canto da tela: MB por segundo, quanto já baixou e se parou ou ficou sem rede.",
   "motor": {
     "versao": "1.6.4",
     "minimo": "1.6.4",
