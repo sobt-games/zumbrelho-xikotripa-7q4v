@@ -1,11 +1,11 @@
 {
-  "versao": "1.6.4.5",
-  "arquivo": "rally-1.6.4.5.pck",
-  "sha256": "7848c17f0dc507f6ce7269ba64d9209df67787b5441683cde43fbc744adce34e",
-  "indice": "rally-1.6.4.5.json",
-  "indice_sha256": "dd91b9636f17e6ba4e695804f15a1e36c2a5fd6ef2c7ca4aeeb90b80435504ec",
+  "versao": "1.6.4.7.5",
+  "arquivo": "rally-1.6.4.7.5.pck",
+  "sha256": "1b2846b8593be375e3538827eac0932b55cd672b0853204eab6d0ec9812721f4",
+  "indice": "rally-1.6.4.7.5.json",
+  "indice_sha256": "41f4d1a733c2ca5615b967a176bdc1789f0ad2dfa2190f12c682efe2f60763a5",
   "exe_minimo": "1.2",
-  "notas": "Download no canto da tela: MB por segundo, quanto já baixou e se parou ou ficou sem rede.",
+  "notas": "Carros mais baratos na loja, cofre com novidade e o Trovão 350 patinando na neve.",
   "motor": {
     "versao": "1.6.4",
     "minimo": "1.6.4",
