@@ -1,11 +1,11 @@
 {
-  "versao": "1.6.4.14",
-  "arquivo": "rally-1.6.4.14.pck",
-  "sha256": "d8889e8eb01262c641faeddf45c4e5141498d39af370fdaa78ee2439dae55a15",
-  "indice": "rally-1.6.4.14.json",
-  "indice_sha256": "b900c70ecc017efe395348a9244d2f950128123cc2c05a93bc9c35fe1ebd3a51",
+  "versao": "1.6.4.15",
+  "arquivo": "rally-1.6.4.15.pck",
+  "sha256": "aa5a3d7bf668baaf16185dedbd73f8e4f612cac4369d85b011cfaaffdb4fa78e",
+  "indice": "rally-1.6.4.15.json",
+  "indice_sha256": "3a02ef21d1c0f180ab7cedd6d23276f6341072331534f7c4a7174fd9322513f5",
   "exe_minimo": "1.2",
-  "notas": "Em Gráficos > Neve e árvores: neve nova ou a da 1.5, mais leve, e liga e desliga das árvores aliviadas.",
+  "notas": "Rodas não somem nem teleportam com o FSR, quadro gerado sem imagem dobrada e carrinho de carregar mais limpo.",
   "motor": {
     "versao": "1.6.4.13",
     "minimo": "1.6.4.13",
