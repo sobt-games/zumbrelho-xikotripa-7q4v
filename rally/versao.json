@@ -1,11 +1,11 @@
 {
-  "versao": "1.6.4.13",
-  "arquivo": "rally-1.6.4.13.pck",
-  "sha256": "a17b497d0496b3d216e89b4c3a0d4455ad561920e503cc137dc079a2b996fd6d",
-  "indice": "rally-1.6.4.13.json",
-  "indice_sha256": "327029c831ba282579582036edff0510d62d1cbd6916c782ca088ccd9398aaef",
+  "versao": "1.6.4.14",
+  "arquivo": "rally-1.6.4.14.pck",
+  "sha256": "d8889e8eb01262c641faeddf45c4e5141498d39af370fdaa78ee2439dae55a15",
+  "indice": "rally-1.6.4.14.json",
+  "indice_sha256": "b900c70ecc017efe395348a9244d2f950128123cc2c05a93bc9c35fe1ebd3a51",
   "exe_minimo": "1.2",
-  "notas": "Geração de quadros como na 1.5, árvores mais leves e a linha do FPS mostra quanto a geração pesa na placa.",
+  "notas": "Em Gráficos > Neve e árvores: neve nova ou a da 1.5, mais leve, e liga e desliga das árvores aliviadas.",
   "motor": {
     "versao": "1.6.4.13",
     "minimo": "1.6.4.13",
